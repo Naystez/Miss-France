@@ -712,6 +712,54 @@ nav a[aria-current="page"] {background:#34234e;color:#ffe1a9;box-shadow:inset 0 
   #quiz-sharing-status {font-size:.85rem;color:#ead2a9;margin:8px 0 0}
   #quiz-sharing-status:empty {display:none}
   .quiz-answers-button:disabled {opacity:.6;cursor:not-allowed}
+
+  .quiz-group-overview {margin:18px 0 22px}
+  .quiz-group-mean {display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 14px;padding:17px 20px;border:1px solid #9a7a5a;border-radius:15px;background:radial-gradient(ellipse at 100% 0,#67415d55,transparent 70%),linear-gradient(125deg,#37283f,#22192f)}
+  .quiz-group-mean > span {color:#edd9ba;font-size:.95rem;font-weight:650}
+  .quiz-group-mean > strong {grid-column:2;grid-row:1 / 3;color:#ffe1a3;font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.2;white-space:nowrap}
+  .quiz-group-mean strong small {font-size:.85rem;color:#cbb6cd;font-weight:500}
+  .quiz-group-mean p {margin:0;color:#cbb6cd;font-size:.78rem}
+  .quiz-group-podium {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px;margin-top:22px;padding-top:12px}
+  .quiz-podium-card {min-width:0;position:relative;text-align:center;padding:17px 9px 16px;border:1px solid #b1a3bf;border-radius:16px;background:linear-gradient(145deg,#453a58,#282136);box-shadow:0 6px 16px #0003}
+  .quiz-podium-1 {padding-top:29px;border-color:#f2ce8a;background:radial-gradient(ellipse at 50% 0,#b083493b,transparent 75%),linear-gradient(145deg,#5d414c,#362333);box-shadow:0 0 28px #e4ba6820,0 8px 22px #0004}
+  .quiz-podium-3 {border-color:#b98267;background:linear-gradient(145deg,#4c3344,#2d1f31)}
+  .quiz-podium-medal {display:block;font-size:2rem;line-height:1.2;margin-bottom:9px;filter:drop-shadow(0 3px 7px #0005)}
+  .quiz-podium-1 .quiz-podium-medal {font-size:2.5rem}
+  .quiz-podium-card h4 {font-size:.75rem;line-height:1.4;margin:0 0 9px;color:#dacbe5;letter-spacing:.03em}
+  .quiz-podium-1 h4 {color:#ffe1a3}
+  .quiz-podium-3 h4 {color:#e1b19d}
+  .quiz-podium-card ul {list-style:none;padding:0;margin:0;display:grid;gap:5px}
+  .quiz-podium-card li {font-size:.9rem;line-height:1.4;font-weight:750;overflow-wrap:anywhere}
+  .quiz-podium-score {display:block;margin-top:10px;font-size:1.05rem;color:#ede2f5;white-space:nowrap}
+  .quiz-podium-1 .quiz-podium-score {color:#ffe1a3;font-size:1.2rem}
+  .quiz-podium-3 .quiz-podium-score {color:#e7baa4}
+  #quiz-ranking table {border-collapse:separate;border-spacing:0 7px}
+  #quiz-ranking thead th {font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:#bdabc9;padding-bottom:5px;border:0}
+  #quiz-ranking .quiz-ranked-row {background:linear-gradient(100deg,hsl(var(--quiz-rank-hue,280) 36% 24% / .7),hsl(var(--quiz-rank-hue,280) 25% 14% / .45))}
+  #quiz-ranking .quiz-ranked-row td {border:0;vertical-align:middle;padding-top:13px;padding-bottom:13px}
+  #quiz-ranking .quiz-ranked-row td:first-child {border-radius:11px 0 0 11px}
+  #quiz-ranking .quiz-ranked-row td:last-child {border-radius:0 11px 11px 0}
+  #quiz-ranking .is-quiz-rank-1 {background:linear-gradient(100deg,#8b663a66,#5e3f4933);box-shadow:inset 3px 0 #f4cb82}
+  #quiz-ranking .is-quiz-rank-2 {background:linear-gradient(100deg,#6a648166,#49405633);box-shadow:inset 3px 0 #c6c1d9}
+  #quiz-ranking .is-quiz-rank-3 {background:linear-gradient(100deg,#80534066,#53323f33);box-shadow:inset 3px 0 #cb987b}
+  #quiz-ranking .is-own-quiz-row {outline:1px solid #d6a5cb;outline-offset:-1px}
+  #quiz-ranking .quiz-ranked-row td:nth-child(2) {font-weight:650}
+  #quiz-ranking .quiz-ranked-row td:nth-child(3) {font-weight:800;color:#f5dcad}
+  .quiz-rank-badge {display:inline-grid;place-items:center;min-width:30px;min-height:32px;border-radius:9px;background:#ffffff0b;font-size:.9rem;font-weight:800;color:#d9bdcf}
+  .is-quiz-rank-1 .quiz-rank-badge,.is-quiz-rank-2 .quiz-rank-badge,.is-quiz-rank-3 .quiz-rank-badge {font-size:1.35rem;background:none}
+  @media(max-width:450px) {
+    .quiz-group-mean {padding:14px 12px;gap:5px 8px}
+    .quiz-group-mean > span {font-size:.82rem}
+    .quiz-group-mean p {font-size:.7rem;max-width:170px}
+    .quiz-group-podium {gap:6px;margin-top:17px}
+    .quiz-podium-card {padding-inline:6px;border-radius:12px}
+    .quiz-podium-card li {font-size:.76rem}
+    .quiz-podium-card h4 {font-size:.66rem}
+    .quiz-podium-score {font-size:.85rem}
+    .quiz-podium-1 .quiz-podium-score {font-size:1rem}
+    .quiz-rank-badge {min-width:24px}
+  }
+
 </style>
 </head>
 <body>
@@ -1475,6 +1523,10 @@ nav a[aria-current="page"] {background:#34234e;color:#ffe1a9;box-shadow:inset 0 
     <section id="quiz-ranking" class="quiz-panel" hidden aria-labelledby="quiz-ranking-title">
       <h3 id="quiz-ranking-title">Classement du groupe</h3>
       <label>Groupe <select id="quiz-group"></select></label>
+      <div class="quiz-group-overview" aria-live="polite">
+        <div class="quiz-group-mean"><span>Moyenne du groupe</span><strong id="quiz-group-average">— <small>/ 20</small></strong><p id="quiz-group-average-count">Chargement des résultats…</p></div>
+        <div id="quiz-group-podium" class="quiz-group-podium" role="group" aria-label="Podium du quiz" hidden></div>
+      </div>
       <p>Classement par note sur 20, bonus inclus. Les joueurs à égalité partagent la même place.</p>
       <p id="quiz-ranking-status" role="status"></p>
       <div class="quiz-table-scroll"><table><thead><tr><th scope="col">Rang</th><th scope="col">Joueur</th><th scope="col">Note</th><th scope="col">Réponses</th></tr></thead><tbody id="quiz-ranking-rows"></tbody></table></div>
@@ -3031,6 +3083,7 @@ function resetQuizSession() {
   byId('quiz-sharing-status').textContent = '';
   byId('quiz-group').replaceChildren();
   byId('quiz-ranking-rows').replaceChildren();
+  renderQuizGroupOverview(null, 'loading');
   byId('quiz-feedback').textContent = '';
   byId('quiz-save').textContent = '';
   byId('quiz-correction').replaceChildren();
@@ -3482,6 +3535,65 @@ function renderParticipantQuizAnswers(result) {
   return panel;
 }
 
+function quizGroupStatistics(entries) {
+  const sorted = [...entries].sort((a, b) => b.score.points - a.score.points || a.name.localeCompare(b.name, 'fr'));
+  let rank = 0;
+  const standings = sorted.map((result, index) => {
+    if (!index || result.score.points !== sorted[index - 1].score.points) rank = index + 1;
+    return {...result, rank};
+  });
+  return {
+    standings, count:standings.length,
+    mean:standings.length ? standings.reduce((sum, result) => sum + result.score.note, 0) / standings.length : null,
+    podium:[1, 2, 3].map(place => ({place, players:standings.filter(result => result.rank === place)}))
+  };
+}
+function renderQuizGroupOverview(stats, state = 'ready') {
+  const average = byId('quiz-group-average');
+  const count = byId('quiz-group-average-count');
+  const podium = byId('quiz-group-podium');
+  average.replaceChildren();
+  const note = document.createElement('span');
+  const scale = document.createElement('small');
+  note.textContent = stats?.count ? formatQuiz(stats.mean) : '—';
+  scale.textContent = ' / 20';
+  average.append(note, scale);
+  count.textContent = state === 'error' ? 'Moyenne indisponible'
+    : state === 'loading' ? 'Chargement des résultats…'
+      : stats?.count ? stats.count + (stats.count === 1 ? ' quiz validé · bonus inclus' : ' quiz validés · bonus inclus') : 'Aucun quiz validé pour le moment';
+  podium.replaceChildren();
+  podium.hidden = !stats?.count;
+  if (!stats?.count) return;
+  for (const place of [2, 1, 3]) {
+    const group = stats.podium.find(item => item.place === place);
+    const card = document.createElement('section');
+    card.className = 'quiz-podium-card quiz-podium-' + place;
+    card.setAttribute('aria-label', place + (place === 1 ? 're place' : 'e place'));
+    const medal = document.createElement('span');
+    medal.className = 'quiz-podium-medal';
+    medal.textContent = ['', '🥇', '🥈', '🥉'][place];
+    medal.setAttribute('aria-hidden', 'true');
+    const title = document.createElement('h4');
+    title.textContent = place + (place === 1 ? 'ʳᵉ place' : 'ᵉ place') + (group.players.length > 1 ? ' · ex æquo' : '');
+    const names = document.createElement('ul');
+    for (const player of group.players) {
+      const item = document.createElement('li');
+      item.textContent = player.name + (player.id === user?.uid ? ' (toi)' : '');
+      names.append(item);
+    }
+    if (!group.players.length) {
+      const empty = document.createElement('li');
+      empty.textContent = '—';
+      names.append(empty);
+    }
+    const score = document.createElement('strong');
+    score.className = 'quiz-podium-score';
+    score.textContent = group.players.length ? formatQuiz(group.players[0].score.note) + ' / 20' : '';
+    card.append(medal, title, names, score);
+    podium.append(card);
+  }
+}
+
 function updateQuizRanking() {
   stopQuizRanking?.();
   stopQuizRanking = null;
@@ -3489,6 +3601,7 @@ function updateQuizRanking() {
   const group = byId('quiz-group').value;
   const rows = byId('quiz-ranking-rows');
   rows.replaceChildren();
+  renderQuizGroupOverview(null, 'loading');
   const status = byId('quiz-ranking-status');
   if (byId('quiz-view-group').hidden) return;
   if (!quizRecord || !group) {
@@ -3510,15 +3623,23 @@ function updateQuizRanking() {
       .filter(row => !row.hidden).map(row => [row.dataset.quizDetail, row.querySelector('.quiz-participant-scroll')?.scrollTop || 0]));
     const entries = [...publicScores.values(), ...[...legacy.entries()]
       .filter(([uid, value]) => value && !publicScores.has(uid)).map(([,value]) => value)];
-    const scores = entries.sort((a, b) => b.score.points - a.score.points || a.name.localeCompare(b.name, 'fr'));
+    const stats = quizGroupStatistics(entries);
+    const scores = stats.standings;
+    renderQuizGroupOverview(stats);
     rows.replaceChildren();
-    let rank = 0;
     scores.forEach((result, index) => {
-      if (!index || result.score.points !== scores[index - 1].score.points) rank = index + 1;
+      const rank = result.rank;
       const row = document.createElement('tr');
-      for (const text of [rank, result.name + (result.id === user.uid ? ' (toi)' : ''), formatQuiz(result.score.note) + ' / 20']) {
-        row.insertCell().textContent = text;
-      }
+      row.className = 'quiz-ranked-row' + (rank <= 3 ? ' is-quiz-rank-' + rank : '') + (result.id === user.uid ? ' is-own-quiz-row' : '');
+      const depth = (rank - 1) / Math.max(1, scores.length - 1);
+      row.style.setProperty('--quiz-rank-hue', String(Math.round(270 + depth * 80)));
+      const rankCell = row.insertCell();
+      const badge = document.createElement('span');
+      badge.className = 'quiz-rank-badge';
+      badge.textContent = rank <= 3 ? ['', '🥇', '🥈', '🥉'][rank] : String(rank);
+      badge.setAttribute('aria-label', 'Rang ' + rank);
+      rankCell.append(badge);
+      for (const text of [result.name + (result.id === user.uid ? ' (toi)' : ''), formatQuiz(result.score.note) + ' / 20']) row.insertCell().textContent = text;
       const action = row.insertCell();
       const button = document.createElement('button');
       button.type = 'button';
@@ -3597,7 +3718,11 @@ function updateQuizRanking() {
     receivedScores = true;
     renderRows();
     loadLegacyScores();
-  }, () => { if (current()) status.textContent = 'Impossible de charger le classement. Publie les nouvelles règles Firebase puis réessaie.'; }));
+  }, () => { if (current()) {
+    rows.replaceChildren();
+    renderQuizGroupOverview(null, 'error');
+    status.textContent = 'Impossible de charger le classement. Publie les nouvelles règles Firebase puis réessaie.';
+  } }));
   stops.push(onSnapshot(rosterRef(group), snapshot => {
     if (!current()) return;
     memberIds = [...new Set([user.uid, ...snapshot.docs.map(item => item.id)])];
