@@ -760,6 +760,10 @@ nav a[aria-current="page"] {background:#34234e;color:#ffe1a9;box-shadow:inset 0 
     .quiz-rank-badge {min-width:24px}
   }
 
+
+  .quiz-rank-badge.quiz-tail-marker {display:inline-flex;flex-direction:column;justify-content:center;gap:2px;min-width:34px;padding:5px 3px;border:1px solid #c28aa3;background:#64334e55;line-height:1}
+  .quiz-tail-icon {font-size:1.55rem;filter:drop-shadow(0 2px 3px #0005)}
+  .quiz-tail-marker small {font-size:.76rem;color:#ffe1ed;font-weight:800}
 </style>
 </head>
 <body>
@@ -1527,7 +1531,6 @@ nav a[aria-current="page"] {background:#34234e;color:#ffe1a9;box-shadow:inset 0 
         <div class="quiz-group-mean"><span>Moyenne du groupe</span><strong id="quiz-group-average">— <small>/ 20</small></strong><p id="quiz-group-average-count">Chargement des résultats…</p></div>
         <div id="quiz-group-podium" class="quiz-group-podium" role="group" aria-label="Podium du quiz" hidden></div>
       </div>
-      <p>Classement par note sur 20, bonus inclus. Les joueurs à égalité partagent la même place.</p>
       <p id="quiz-ranking-status" role="status"></p>
       <div class="quiz-table-scroll"><table><thead><tr><th scope="col">Rang</th><th scope="col">Joueur</th><th scope="col">Note</th><th scope="col">Réponses</th></tr></thead><tbody id="quiz-ranking-rows"></tbody></table></div>
     </section>
@@ -3548,6 +3551,14 @@ function quizGroupStatistics(entries) {
     podium:[1, 2, 3].map(place => ({place, players:standings.filter(result => result.rank === place)}))
   };
 }
+function quizRankMarker(rank, distinctRanks) {
+  if (rank <= 3) return {symbol:['', '🥇', '🥈', '🥉'][rank], label:'Rang ' + rank, tail:false};
+  const last = distinctRanks[distinctRanks.length - 1];
+  const previous = distinctRanks[distinctRanks.length - 2];
+  if (rank === last) return {symbol:'🐌', label:'Rang ' + rank + ' · Dernière place', tail:true};
+  if (rank === previous) return {symbol:'🐢', label:'Rang ' + rank + ' · Avant-dernière place', tail:true};
+  return {symbol:'', label:'Rang ' + rank, tail:false};
+}
 function renderQuizGroupOverview(stats, state = 'ready') {
   const average = byId('quiz-group-average');
   const count = byId('quiz-group-average-count');
@@ -3625,6 +3636,7 @@ function updateQuizRanking() {
       .filter(([uid, value]) => value && !publicScores.has(uid)).map(([,value]) => value)];
     const stats = quizGroupStatistics(entries);
     const scores = stats.standings;
+    const distinctRanks = [...new Set(scores.map(result => result.rank))];
     renderQuizGroupOverview(stats);
     rows.replaceChildren();
     scores.forEach((result, index) => {
@@ -3636,8 +3648,19 @@ function updateQuizRanking() {
       const rankCell = row.insertCell();
       const badge = document.createElement('span');
       badge.className = 'quiz-rank-badge';
-      badge.textContent = rank <= 3 ? ['', '🥇', '🥈', '🥉'][rank] : String(rank);
-      badge.setAttribute('aria-label', 'Rang ' + rank);
+      const marker = quizRankMarker(rank, distinctRanks);
+      if (marker.tail) {
+        badge.className += ' quiz-tail-marker';
+        const icon = document.createElement('span');
+        icon.className = 'quiz-tail-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.textContent = marker.symbol;
+        const number = document.createElement('small');
+        number.textContent = String(rank);
+        badge.append(icon, number);
+        badge.title = marker.label;
+      } else badge.textContent = marker.symbol || String(rank);
+      badge.setAttribute('aria-label', marker.label);
       rankCell.append(badge);
       for (const text of [result.name + (result.id === user.uid ? ' (toi)' : ''), formatQuiz(result.score.note) + ' / 20']) row.insertCell().textContent = text;
       const action = row.insertCell();
